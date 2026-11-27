@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Auto Select
-// @namespace    https://gemini.google.com/
-// @version      1.0.1
+// @namespace    https://github.com/w6a8w8
+// @version      1.0.2
 // @description  Auto-select your preferred Google Gemini model and thinking level on new chats
 // @license      MIT
 // @match        https://gemini.google.com/*
