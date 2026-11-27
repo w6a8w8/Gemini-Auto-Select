@@ -1,19 +1,55 @@
 # Save3Clicks for Google Gemini
 
-Save3Clicks is a Violentmonkey userscript that selects your preferred Google Gemini model and thinking level when you start a new chat.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-2.9.1-green.svg)](#installation)
 
-## Install
+Automatically select your preferred **Google Gemini model** and **thinking level** whenever you open a new chat—then close the menu and focus the prompt box so you can start typing immediately.
 
-1. Install [Violentmonkey](https://violentmonkey.github.io/).
-2. Open [`save3clicks.user.js`](./save3clicks.user.js) in GitHub and select **Raw**.
-3. Violentmonkey should offer to install the script. Review the requested permissions and confirm.
+## Features
 
-The script runs on `https://gemini.google.com/`.
+- **Model & Thinking Level Presets:** Automatically applies your preferred model (e.g., `Fast`, `Thinking`, `Pro`) and thinking level (e.g., `High`, `Medium`, `Low`) on new chats.
+- **Zero-Click Skip:** Checks the current selection first and does nothing if your preferred settings are already active.
+- **Instant Ready-to-Type Focus:** Closes the picker overlay and focuses the prompt input when done.
+- **Non-Intrusive Takeover:** Aborts immediately if you start typing or click the model picker yourself.
+- **SPA & Shortcut Aware:** Triggers on fresh page loads, multi-account URLs (`/u/0/app`, `/u/1/app`, etc.), **New Chat** button clicks, and `Ctrl+Shift+O` / `Cmd+Shift+O`.
+- **Lightweight:** Zero background polling; defers execution in background tabs until they become visible.
 
-## Configure
+## Installation
 
-In Violentmonkey's menu, select **Save3Clicks: Configure** to set a default model and thinking level. Leave either value empty to skip selecting it. The script also provides **Run Now** and **Toggle Debug Logs** commands.
+1. Install a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
+2. **[Click here to install the userscript](https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/save3clicks-gemini.user.js)** *(replace with your repository URL)*.
+3. Confirm installation in your userscript manager and reload `gemini.google.com`.
+
+## Usage & Configuration
+
+By default, no model or thinking level is set until you configure one.
+
+1. Open [Google Gemini](https://gemini.google.com/).
+2. Click your userscript manager's toolbar icon and select **`Save3Clicks: Configure`**.
+3. Enter your desired **model** and **thinking level** names as shown in Gemini's menu (leave either field blank to skip it).
+
+### Menu Commands
+
+| Command | Description |
+| :--- | :--- |
+| `Save3Clicks: Configure` | Set or update your default model and thinking level, then apply immediately. |
+| `Save3Clicks: Run Now` | Manually trigger selection on the current page. |
+| `Save3Clicks: Toggle Debug Logs` | Enable or disable `[Save3Clicks]` console logs for troubleshooting. |
+
+## Troubleshooting
+
+Google periodically updates Gemini's web UI, which can occasionally change menu labels or DOM selectors. If auto-selection stops working:
+
+1. Verify that your configured names match the exact labels currently shown in Gemini's model picker.
+2. Enable **`Save3Clicks: Toggle Debug Logs`**, open your browser's DevTools Console, and run **`Save3Clicks: Run Now`**.
+3. Open an issue with the `[Save3Clicks]` console output and your browser/userscript manager version.
+
+## Privacy & Permissions
+
+- Runs **only** on `https://gemini.google.com/*`.
+- Makes **no external network requests** and collects no telemetry.
+- Uses `GM_getValue`, `GM_setValue`, and `GM_registerMenuCommand` strictly to store your preferences locally and expose menu controls.
 
 ## License
 
-MIT
+Released under the [MIT License](LICENSE).
