@@ -1,7 +1,6 @@
 # Gemini Auto Select
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](#installation)
 
 Automatically select your preferred **Google Gemini model** and **thinking level** whenever you open a new chat—then close the menu and focus the prompt box so you can start typing immediately.
 
