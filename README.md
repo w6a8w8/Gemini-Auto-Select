@@ -1,7 +1,7 @@
-# Save3Clicks for Google Gemini
+# Gemini Auto Select
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.9.1-green.svg)](#installation)
+[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](#installation)
 
 Automatically select your preferred **Google Gemini model** and **thinking level** whenever you open a new chat—then close the menu and focus the prompt box so you can start typing immediately.
 
@@ -17,7 +17,7 @@ Automatically select your preferred **Google Gemini model** and **thinking level
 ## Installation
 
 1. Install a userscript manager such as [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
-2. **[Click here to install the userscript](https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/save3clicks-gemini.user.js)** *(replace with your repository URL)*.
+2. **[Click here to install the userscript](https://raw.githubusercontent.com/w6a8w8/Gemini-Auto-Select/main/gemini-auto-select.user.js)**.
 3. Confirm installation in your userscript manager and reload `gemini.google.com`.
 
 ## Usage & Configuration
@@ -25,24 +25,24 @@ Automatically select your preferred **Google Gemini model** and **thinking level
 By default, no model or thinking level is set until you configure one.
 
 1. Open [Google Gemini](https://gemini.google.com/).
-2. Click your userscript manager's toolbar icon and select **`Save3Clicks: Configure`**.
+2. Click your userscript manager's toolbar icon and select **`Gemini Auto Select: Configure`**.
 3. Enter your desired **model** and **thinking level** names as shown in Gemini's menu (leave either field blank to skip it).
 
 ### Menu Commands
 
 | Command | Description |
 | :--- | :--- |
-| `Save3Clicks: Configure` | Set or update your default model and thinking level, then apply immediately. |
-| `Save3Clicks: Run Now` | Manually trigger selection on the current page. |
-| `Save3Clicks: Toggle Debug Logs` | Enable or disable `[Save3Clicks]` console logs for troubleshooting. |
+| `Gemini Auto Select: Configure` | Set or update your default model and thinking level, then apply immediately. |
+| `Gemini Auto Select: Run Now` | Manually trigger selection on the current page. |
+| `Gemini Auto Select: Toggle Debug Logs` | Enable or disable `[Gemini Auto Select]` console logs for troubleshooting. |
 
 ## Troubleshooting
 
 Google periodically updates Gemini's web UI, which can occasionally change menu labels or DOM selectors. If auto-selection stops working:
 
 1. Verify that your configured names match the exact labels currently shown in Gemini's model picker.
-2. Enable **`Save3Clicks: Toggle Debug Logs`**, open your browser's DevTools Console, and run **`Save3Clicks: Run Now`**.
-3. Open an issue with the `[Save3Clicks]` console output and your browser/userscript manager version.
+2. Enable **`Gemini Auto Select: Toggle Debug Logs`**, open your browser's DevTools Console, and run **`Gemini Auto Select: Run Now`**.
+3. Open an issue with the `[Gemini Auto Select]` console output and your browser/userscript manager version.
 
 ## Privacy & Permissions
 

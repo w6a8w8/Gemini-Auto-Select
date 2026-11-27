@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Save3Clicks for Google Gemini
+// @name         Gemini Auto Select
 // @namespace    https://gemini.google.com/
-// @version      2.9.1
+// @version      1.0.0
 // @description  Auto-select your preferred Google Gemini model and thinking level on new chats
 // @license      MIT
 // @match        https://gemini.google.com/*
@@ -82,7 +82,7 @@
 
   let debugEnabled = getConfig().debug;
   const log = (...args) => {
-    if (debugEnabled) console.log('[Save3Clicks]', ...args);
+    if (debugEnabled) console.log('[Gemini Auto Select]', ...args);
   };
 
   const norm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -475,7 +475,7 @@
 
   async function applyModelAndThinking(cfg, signal) {
     if (!cfg.model && !cfg.thinking) {
-      log('No default model or thinking level configured; use "Save3Clicks: Configure" to set them.');
+      log('No default model or thinking level configured; use "Gemini Auto Select: Configure" to set them.');
       return true;
     }
 
@@ -664,7 +664,7 @@
 
     const cfg = getConfig();
     debugEnabled = cfg.debug;
-    log('Running v2.9.1:', cfg);
+    log('Running v1.0.0:', cfg);
 
     // Abort immediately if the user manually interacts with the menu or starts typing
     const onUserTakeover = (e) => {
@@ -692,7 +692,7 @@
         lastRunUrl = runUrl;
       }
     } catch (err) {
-      console.error('[Save3Clicks] Error during execution:', err);
+      console.error('[Gemini Auto Select] Error during execution:', err);
     } finally {
       document.removeEventListener('keydown', onUserTakeover, true);
       document.removeEventListener('pointerdown', onUserTakeover, true);
@@ -703,7 +703,7 @@
     }
   }
 
-  GM_registerMenuCommand('Save3Clicks: Configure', () => {
+  GM_registerMenuCommand('Gemini Auto Select: Configure', () => {
     const cfg = getConfig();
     const model = prompt('Default model (e.g. Fast, Thinking, Pro; leave empty to skip):', cfg.model);
     if (model === null) return;
@@ -717,13 +717,13 @@
     run(true);
   });
 
-  GM_registerMenuCommand('Save3Clicks: Run Now', () => run(true));
+  GM_registerMenuCommand('Gemini Auto Select: Run Now', () => run(true));
 
-  GM_registerMenuCommand('Save3Clicks: Toggle Debug Logs', () => {
+  GM_registerMenuCommand('Gemini Auto Select: Toggle Debug Logs', () => {
     const nextCfg = { ...getConfig(), debug: !getConfig().debug };
     debugEnabled = nextCfg.debug;
     saveConfig(nextCfg);
-    console.log(`[Save3Clicks] Debug logs ${nextCfg.debug ? 'enabled' : 'disabled'}`);
+    console.log(`[Gemini Auto Select] Debug logs ${nextCfg.debug ? 'enabled' : 'disabled'}`);
   });
 
   // Zero-idle-overhead SPA route watching
