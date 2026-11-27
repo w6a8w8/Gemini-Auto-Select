@@ -17,7 +17,7 @@
   'use strict';
   if (window.top !== window.self) return;
 
-  const STORAGE_KEY = 'save3clicks_cfg_v2';
+  const STORAGE_KEY = 'gemini_auto_select_cfg_v1';
   const DEFAULTS = Object.freeze({
     model: '',
     thinking: '',
